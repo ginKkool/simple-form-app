@@ -41,3 +41,17 @@ button {
   color: white;
   border: 0;
 }
+
+
+/*
+  <input
+            type="password"
+            value={newPassword}
+            placeholder="Password"
+            onChange={(event) => {
+              setNewPassword(event.target.value);
+            }}
+          />
+*/
+
+  /* const [newPassword, setNewPassword] = useState("");

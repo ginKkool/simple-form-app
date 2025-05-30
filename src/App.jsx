@@ -5,7 +5,7 @@ function App() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
+  const [errorMessage, setErrorMessage] = userState("");
 
   return (
     <div class="formulaire">
@@ -13,10 +13,11 @@ function App() {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          /*if (password !== newPassword) {
-      setError('Les mots de passe ne correspondent pas');
-    } else {*/
-          alert("Account create");
+          if (name && email && password) {
+            alert("Account create");
+          } else {
+            setErrorMessage("Not correctly filled out");
+          }
         }}
       >
         <div class="input-boxes">
@@ -45,17 +46,10 @@ function App() {
               setPassword(event.target.value);
             }}
           />
-          <input
-            type="password"
-            value={newPassword}
-            placeholder="Password"
-            onChange={(event) => {
-              setNewPassword(event.target.value);
-            }}
-          />
           <button type="submit">Register</button>;
         </div>
       </form>
+      {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
     </div>
   );
 }
