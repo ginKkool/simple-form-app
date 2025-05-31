@@ -5,22 +5,22 @@ function App() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [errorMessage, setErrorMessage] = userState("");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (name && email && password) {
+      alert("Account create");
+    } else {
+      setErrorMessage("Not correctly filled out");
+    }
+  };
 
   return (
-    <div class="formulaire">
-      <div class="titre">Create account</div>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (name && email && password) {
-            alert("Account create");
-          } else {
-            setErrorMessage("Not correctly filled out");
-          }
-        }}
-      >
-        <div class="input-boxes">
+    <div className="formulaire">
+      <div className="titre">Create account</div>
+      <form onSubmit={handleSubmit}>
+        <div className="input-boxes">
           <input
             type="text"
             value={name}
@@ -46,7 +46,7 @@ function App() {
               setPassword(event.target.value);
             }}
           />
-          <button type="submit">Register</button>;
+          <button type="submit">Register</button>
         </div>
       </form>
       {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
